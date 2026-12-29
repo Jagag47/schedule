@@ -94,8 +94,9 @@ nav .on{color:var(--blue);font-weight:600}
 /* ---------- Edit these to change the prop ---------- */
 const POSITION = "Remodel associate";
 const SITE = "79952";                 // fictional number
-const DAYS_OFF = [3, 6, 11, 12, 20, 21, 25, 28];   // drawn at random
+const DAYS_OFF = [3, 5, 7, 12, 14, 15, 16, 17, 19, 21, 23, 27, 28, 29, 30];   // drawn at random
 const SHIFT = "5:00am – 2:00pm", LUNCH = "11:00am – 12:00pm", HOURS = 8;
+const TOTAL_HOURS = 40;                 // always shown at the top, whatever the days off
 const SHOW_BANNER = true;                // yellow "not connected" bar
 /* --------------------------------------------------- */
 const YEAR = 2027, MONTH = 0, LAST = 31, MON = "Jan", FIRST_WEEK = 48;
@@ -142,7 +143,7 @@ function render() {
   const shown = cells.map((_, d) => d).filter(d => d && (!week || rowOf(d) === r));
   const a = shown[0], z = shown[shown.length - 1];
   $("range").textContent = (a === z ? pad(a) : `${pad(a)} - ${pad(z)}`) + " " + MON;
-  $("hours").textContent = (shown.filter(works).length * HOURS).toFixed(2) + " h";
+  $("hours").textContent = TOTAL_HOURS.toFixed(2) + " h";
   rows.style.transform = week ? `translateY(calc(${-104 * r}*var(--u)))` : "";
   cells.forEach((c, d) => { c.classList.toggle("sel", d === selected); c.tabIndex = !week || rowOf(d) === r ? 0 : -1; });
 }
